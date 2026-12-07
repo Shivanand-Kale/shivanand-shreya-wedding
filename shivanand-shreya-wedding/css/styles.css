@@ -356,40 +356,6 @@ textarea {
     background: #fffaf080
 }
 
-.section-frame:before,
-.section-frame:after {
-    content: none
-}
-
-.section-frame:before {
-    left: 25px
-}
-
-.section-frame:after {
-    right: 25px;
-    transform: scaleX(-1)
-}
-
-.section-corner {
-    position: absolute;
-    z-index: 1;
-    width: clamp(100px, 18vw, 175px);
-    height: auto;
-    pointer-events: none;
-    opacity: .95
-}
-
-.section-corner-left {
-    left: -6px;
-    bottom: -7px
-}
-
-.section-corner-right {
-    right: -6px;
-    top: -7px;
-    transform: rotate(180deg)
-}
-
 .marathi-heading {
     font: 600 38px var(--dev);
     color: var(--rose);
@@ -417,14 +383,6 @@ textarea {
     padding-top: 10px;
     color: #9b7b48;
     font: 400 18px var(--script)
-}
-
-.side-diya {
-    position: absolute;
-    left: 30px;
-    bottom: 26px;
-    font-size: 38px;
-    color: #d2a454
 }
 
 .couple-section {
@@ -481,12 +439,6 @@ textarea {
     border-radius: 50%
 }
 
-.portrait span {
-    font: 500 50px var(--serif);
-    color: #fff9ed;
-    text-shadow: 0 2px 10px #0008
-}
-
 .portrait-groom {
     background: linear-gradient(145deg, #174d47, #5c9a80 55%, #d4b67a)
 }
@@ -496,21 +448,22 @@ textarea {
 }
 
 .portrait img {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: center top;
     border-radius: 50%;
     display: block
 }
 
 .portrait-groom img {
-    object-position: center 100%;
-    margin-top: -50px;
+    object-position: center 28%;
 }
 
 .portrait-bride img {
-    object-position: center 100%;
-    margin-top: -15px;
+    object-position: center 17%;
 }
 
 .couple-note {
@@ -529,12 +482,6 @@ textarea {
     display: block;
     color: var(--gold);
     margin-top: 16px
-}
-
-.photo-note {
-    font-size: 10px;
-    color: #788a80;
-    margin: 20px 0 0
 }
 
 .events-section {
@@ -650,14 +597,14 @@ textarea {
 }
 
 .gallery-item {
-    height: 150px;
+    height: 140px;
     border: 4px solid #fffaf0;
     outline: 1px solid #d1b577;
     border-radius: 12px;
     cursor: pointer;
     position: relative;
     overflow: hidden;
-    background-image: linear-gradient(0deg, #063b35a8, transparent 60%), url('../assets/mahadev-parvati-hero.webp');
+    background-image: linear-gradient(0deg, #063b35a8, transparent 60%);
     background-size: auto, cover;
     transition: transform .25s
 }
@@ -667,15 +614,18 @@ textarea {
 }
 
 .gallery-one {
-    background-position: center, 10% center
+    background-image: linear-gradient(0deg, #063b35a8, transparent 60%), url('../assets/CPC-1.jpeg');
+    background-position: center, center
 }
 
 .gallery-two {
-    background-position: center, 52% center
+    background-image: linear-gradient(0deg, #063b35a8, transparent 60%), url('../assets/CPC-2.jpeg');
+    background-position: center, center
 }
 
 .gallery-three {
-    background-position: center, 90% center
+    background-image: linear-gradient(0deg, #063b35a8, transparent 60%), url('../assets/CPC-3.jpeg');
+    background-position: center, center
 }
 
 .gallery-item span {
@@ -786,24 +736,34 @@ textarea {
     color: #c6d4c9
 }
 
-.site-footer h2 {
-    font: 400 48px var(--script);
-    margin: 8px
-}
-
-.site-footer h2 em {
-    color: #e8b4b3
-}
-
-.footer-rule {
-    color: #d2ad69;
-    margin: 18px
-}
-
 .site-footer small {
     font-size: 8px;
     letter-spacing: .25em;
     color: #b7c7bb
+}
+
+.footer-family {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    margin: 24px auto 18px
+}
+
+.footer-family-kicker {
+    font: 500 17px var(--dev);
+    color: #d2ad69
+}
+
+.footer-family strong {
+    font: 600 26px var(--dev);
+    color: #f6e9cd
+}
+
+.footer-family-blessing {
+    margin-top: 3px;
+    font: italic 15px var(--serif);
+    color: #c6d4c9
 }
 
 .petal {
@@ -968,17 +928,19 @@ textarea {
 .envelope-seal {
     position: absolute;
     z-index: 5;
-    top: 34%;
+    top: 15%;
     left: 50%;
-    width: 58px;
-    height: 58px;
+    width: 62px;
+    height: 62px;
     transform: translate(-50%, -50%);
     border-radius: 50%;
+    overflow: hidden;
     display: grid;
     place-items: center;
     background: var(--rose);
     color: #fff4df;
-    box-shadow: 0 5px 16px #7d354866
+    border: 2px solid #fffaf0;
+    box-shadow: 0 0 0 2px var(--gold), 0 5px 16px #7d354866
 }
 
 .envelope-card {
@@ -993,6 +955,15 @@ textarea {
     text-align: center;
     transform: translateY(28px);
     box-shadow: 0 8px 24px #073f3b20
+}
+
+.envelope-seal img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 45%;
+    border-radius: 50%
 }
 
 .envelope-card small {
@@ -1063,24 +1034,11 @@ textarea {
     gap: 28px
 }
 
-.family-card,
-.contact-card {
+.family-card {
     border: 1px solid #cbb27a;
     border-radius: 18px;
     background: #fffaf0d9;
     padding: 28px 22px
-}
-
-.family-icon {
-    width: 54px;
-    height: 54px;
-    margin: 0 auto 12px;
-    display: grid;
-    place-items: center;
-    border: 1px solid #d2b36d;
-    border-radius: 50%;
-    color: var(--rose);
-    background: #f7edda
 }
 
 .family-photo {
@@ -1128,36 +1086,6 @@ textarea {
     border-radius: 50%;
     color: var(--rose);
     background: #fffaf0
-}
-
-.contacts-section {
-    text-align: center;
-    background: #e8efe7
-}
-
-.contacts-grid {
-    max-width: 760px;
-    margin: 28px auto 0;
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 18px
-}
-
-.contact-card h3 {
-    margin: 8px 0 6px;
-    color: var(--pine);
-    font: 600 22px var(--serif)
-}
-
-.contact-card p,
-.contact-phone {
-    color: #64776d;
-    font-size: 13px
-}
-
-.contact-icon {
-    color: var(--gold);
-    font-size: 24px
 }
 
 .wishes-wall {
@@ -1224,9 +1152,7 @@ textarea {
 }
 
 .family-section .section-title:before,
-.family-section .section-title:after,
-.contacts-section .section-title:before,
-.contacts-section .section-title:after {
+.family-section .section-title:after {
     content: '❧';
     display: inline-block;
     margin: 0 12px;
@@ -1235,7 +1161,6 @@ textarea {
     vertical-align: middle
 }
 
-.contacts-section .section-title:after,
 .family-section .section-title:after {
     transform: scaleX(-1)
 }
@@ -1286,7 +1211,8 @@ textarea {
     }
 
     .hero-art {
-        background-position: 40% center
+        background-position: 30% center;
+        background-size: cover
     }
 
     .hero-wash {
@@ -1328,11 +1254,10 @@ textarea {
     }
 
     .gallery-item {
-        height: 135px
+        height: 140px
     }
 
     .family-grid,
-    .contacts-grid,
     .wishes-wall {
         grid-template-columns: 1fr
     }
@@ -1362,11 +1287,13 @@ textarea {
     }
 
     .hero {
-        min-height: 570px
+        min-height: calc(100vh - 66px);
+        min-height: calc(100svh - 66px)
     }
 
     .hero-art {
-        background-position: 35% center
+        background-position: 14% center;
+        background-size: auto 110%
     }
 
     .hero-content {
@@ -1424,10 +1351,6 @@ textarea {
         font-size: 17px
     }
 
-    .side-diya {
-        display: none
-    }
-
     .couple-grid {
         gap: 12px
     }
@@ -1435,10 +1358,6 @@ textarea {
     .portrait {
         width: 132px;
         height: 132px
-    }
-
-    .portrait span {
-        font-size: 36px
     }
 
     .person-card h3 {
@@ -1458,7 +1377,7 @@ textarea {
     }
 
     .gallery-item {
-        height: 105px;
+        height: 140px;
         border-width: 2px
     }
 
@@ -1484,15 +1403,20 @@ textarea {
     }
 
     .family-section .section-title:before,
-    .family-section .section-title:after,
-    .contacts-section .section-title:before,
-    .contacts-section .section-title:after {
+    .family-section .section-title:after {
         margin: 0 6px
     }
 
     .site-footer:before,
     .site-footer:after {
         font-size: 55px
+    }
+}
+
+@media(max-width:380px) {
+    .hero-art {
+        background-position: 8% center;
+        background-size: auto 115%
     }
 }
 

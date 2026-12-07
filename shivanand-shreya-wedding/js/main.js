@@ -10,23 +10,12 @@
   if (mapLink && config.venue?.mapQuery) mapLink.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(config.venue.mapQuery)}`;
   if (config.couple?.groom) setText('.person-card:first-child h3', config.couple.groom);
   if (config.couple?.bride) setText('.person-card:last-child h3', config.couple.bride);
-  if (config.couple?.groom && config.couple?.bride) setText('.hero h1', `${config.couple.groom} & ${config.couple.bride}`);
+  setText('[data-groom-name]', config.couple?.groom);
+  setText('[data-bride-name]', config.couple?.bride);
   setText('[data-groom-family]', config.family?.groom);
   setText('[data-bride-family]', config.family?.bride);
   setText('[data-groom-parents]', config.family?.groomParents);
   setText('[data-bride-parents]', config.family?.brideParents);
-
-  const coordinatorList = $('#coordinator-list');
-  if (coordinatorList && Array.isArray(config.coordinators)) {
-    coordinatorList.innerHTML = config.coordinators.map((coordinator, index) => {
-      const phone = (coordinator.phone || '').replace(/\D/g, '');
-      const phoneText = phone ? coordinator.phone : 'Phone number will be added here';
-      const action = phone
-        ? `<a class="contact-phone" href="tel:${phone}">${phoneText}</a>`
-        : `<p>${phoneText}</p>`;
-      return `<article class="contact-card"><div class="contact-icon" aria-hidden="true">${index % 2 ? '✦' : '☎'}</div><h3>${coordinator.name}</h3>${action}</article>`;
-    }).join('');
-  }
 
   const target = new Date(config.weddingDate || '2026-12-25T12:30:00+05:30').getTime();
   const countdown = () => {
@@ -46,9 +35,13 @@
 
   const galleryItems = [...document.querySelectorAll('.gallery-item')];
   const galleryArt = [
-    'assets/mahadev-parvati-hero.webp', 'assets/mahadev-parvati-hero.webp', 'assets/mahadev-parvati-hero.webp'
+    'assets/CPC-3.jpeg', 'assets/CPC-2.jpeg', 'assets/CPC-1.jpeg'
   ];
-  const captions = ['A blessing for our new beginning', 'A celebration filled with colour', 'Together, surrounded by love'];
+  document.querySelectorAll('img, .gallery-item').forEach(image => {
+    image.addEventListener('contextmenu', event => event.preventDefault());
+    image.addEventListener('dragstart', event => event.preventDefault());
+  });
+  const captions = ['Starting our journey together with blessings.', 'A beautiful beginning, filled with love.', 'Our engagement — the beginning of forever.'];
   const lightbox = $('#lightbox');
   galleryItems.forEach((item, index) => item.addEventListener('click', () => {
     $('#lightbox-image').src = galleryArt[index]; $('#lightbox-caption').textContent = captions[index];
@@ -102,6 +95,7 @@
   const entrance = $('#entrance-envelope');
   const openEntrance = () => {
     if (!entrance) return;
+    window.location.hash = 'home';
     entrance.classList.add('is-open');
     window.setTimeout(() => entrance.remove(), 1000);
   };
@@ -124,6 +118,6 @@
 
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver(entries => entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('is-visible'); observer.unobserve(entry.target); } }), { threshold: 0.12 });
-    document.querySelectorAll('.section-title, .event-card, .person-card, .venue-panel, .gallery-panel, .section-frame, .family-card, .contact-card, .wish-card').forEach(el => { el.classList.add('reveal'); observer.observe(el); });
+    document.querySelectorAll('.section-title, .event-card, .person-card, .venue-panel, .gallery-panel, .section-frame, .family-card, .wish-card').forEach(el => { el.classList.add('reveal'); observer.observe(el); });
   }
 })();
