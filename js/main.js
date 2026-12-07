@@ -10,7 +10,8 @@
   if (mapLink && config.venue?.mapQuery) mapLink.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(config.venue.mapQuery)}`;
   if (config.couple?.groom) setText('.person-card:first-child h3', config.couple.groom);
   if (config.couple?.bride) setText('.person-card:last-child h3', config.couple.bride);
-  if (config.couple?.groom && config.couple?.bride) setText('.hero h1', `${config.couple.groom} & ${config.couple.bride}`);
+  setText('[data-groom-name]', config.couple?.groom);
+  setText('[data-bride-name]', config.couple?.bride);
   setText('[data-groom-family]', config.family?.groom);
   setText('[data-bride-family]', config.family?.bride);
   setText('[data-groom-parents]', config.family?.groomParents);
@@ -34,13 +35,13 @@
 
   const galleryItems = [...document.querySelectorAll('.gallery-item')];
   const galleryArt = [
-    'assets/CPC-1.jpeg', 'assets/CPC-2.jpeg', 'assets/CPC-3.jpeg'
+    'assets/CPC-3.jpeg', 'assets/CPC-2.jpeg', 'assets/CPC-1.jpeg'
   ];
   document.querySelectorAll('img, .gallery-item').forEach(image => {
     image.addEventListener('contextmenu', event => event.preventDefault());
     image.addEventListener('dragstart', event => event.preventDefault());
   });
-  const captions = ['Our engagement — the beginning of forever.', 'A beautiful beginning, filled with love.', 'Starting our journey together with blessings.'];
+  const captions = ['Starting our journey together with blessings.', 'A beautiful beginning, filled with love.', 'Our engagement — the beginning of forever.'];
   const lightbox = $('#lightbox');
   galleryItems.forEach((item, index) => item.addEventListener('click', () => {
     $('#lightbox-image').src = galleryArt[index]; $('#lightbox-caption').textContent = captions[index];
@@ -94,6 +95,7 @@
   const entrance = $('#entrance-envelope');
   const openEntrance = () => {
     if (!entrance) return;
+    window.location.hash = 'home';
     entrance.classList.add('is-open');
     window.setTimeout(() => entrance.remove(), 1000);
   };

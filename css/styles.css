@@ -462,6 +462,10 @@ textarea {
     object-position: center 28%;
 }
 
+.portrait-bride img {
+    object-position: center 17%;
+}
+
 .couple-note {
     max-width: 250px;
     margin: auto;
@@ -593,7 +597,7 @@ textarea {
 }
 
 .gallery-item {
-    height: 150px;
+    height: 140px;
     border: 4px solid #fffaf0;
     outline: 1px solid #d1b577;
     border-radius: 12px;
@@ -924,17 +928,19 @@ textarea {
 .envelope-seal {
     position: absolute;
     z-index: 5;
-    top: 34%;
+    top: 15%;
     left: 50%;
-    width: 58px;
-    height: 58px;
+    width: 62px;
+    height: 62px;
     transform: translate(-50%, -50%);
     border-radius: 50%;
+    overflow: hidden;
     display: grid;
     place-items: center;
     background: var(--rose);
     color: #fff4df;
-    box-shadow: 0 5px 16px #7d354866
+    border: 2px solid #fffaf0;
+    box-shadow: 0 0 0 2px var(--gold), 0 5px 16px #7d354866
 }
 
 .envelope-card {
@@ -949,6 +955,15 @@ textarea {
     text-align: center;
     transform: translateY(28px);
     box-shadow: 0 8px 24px #073f3b20
+}
+
+.envelope-seal img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 45%;
+    border-radius: 50%
 }
 
 .envelope-card small {
@@ -1239,7 +1254,7 @@ textarea {
     }
 
     .gallery-item {
-        height: 135px
+        height: 140px
     }
 
     .family-grid,
@@ -1362,7 +1377,7 @@ textarea {
     }
 
     .gallery-item {
-        height: 105px;
+        height: 140px;
         border-width: 2px
     }
 
