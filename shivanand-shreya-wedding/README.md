@@ -18,13 +18,13 @@ Open `js/config.js` and update:
 - `whatsappNumber` — optional, country code + phone number with digits only. Leave blank to let guests choose a WhatsApp recipient.
 - `invitationUrl` — optional; normally leave blank so the live page URL is shared automatically.
 
-The sample event schedule currently uses 24–25 December 2026. Please verify and edit these details in `index.html` before publishing.
+The event schedule is set in `index.html`. Please verify and edit these details before publishing.
 
 ## Add your photographs
 
 - Replace `assets/mahadev-parvati-hero.webp` with your chosen hero artwork (keep the same filename, or update the CSS paths).
-- Replace the groom and bride initials in `index.html` with image elements and your own portrait files; update `.portrait-groom` and `.portrait-bride` styling in `css/styles.css` as needed.
-- Replace the three sample gallery tiles with your own photographs. The current gallery opens a preview using the hero artwork as a temporary placeholder.
+- Replace `assets/Shiva-1.jpg`, `assets/Shreya-2.jpg`, `assets/Family-2.jpg`, and `assets/ShreyaFamily.PNG` with your own portraits and family photographs.
+- The gallery uses `assets/CPC-1.jpeg`, `assets/CPC-2.jpeg`, and `assets/CPC-3.jpeg`. Update `.gallery-one`, `.gallery-two`, and `.gallery-three` in `css/styles.css` and `galleryArt` in `js/main.js` when replacing them.
 
 ## Publish free
 

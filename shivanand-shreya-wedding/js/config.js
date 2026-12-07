@@ -7,10 +7,6 @@ window.WEDDING_CONFIG = {
     groomParents: 'Blessings from the family of the groom',
     brideParents: 'Blessings from the family of the bride'
   },
-  coordinators: [
-    { name: 'Wedding Coordinator', phone: '' },
-    { name: 'Event Coordinator', phone: '' }
-  ],
   weddingDate: '2026-12-27T11:39:00+05:30',
   displayDate: '27 December 2026 · Nanded',
   venue: {
@@ -18,6 +14,6 @@ window.WEDDING_CONFIG = {
     address: 'Nanded, Maharashtra, India',
     mapQuery: 'Gundegaonkar Mangal Karyalay,38J7+QGV, Gundegaon (Babulgaon / Pragati Nagri area), Nanded, Maharashtra 431606'
   },
-  whatsappNumber: '', // Add country code + number, digits only, e.g. 919876543210
+  whatsappNumber: '917387456495', // Add country code + number, digits only, e.g. 919876543210
   invitationUrl: '' // Leave blank to use the current page URL after hosting
 };
